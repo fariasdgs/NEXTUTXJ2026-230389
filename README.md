@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="assets/img/logo.png" alt="2.º NEXT UTXJ · Congreso Internacional 2026" width="300">
+
 # 🎓 Mi NEXT 2026
 
 ### Línea de tiempo interactiva del **2.º Congreso Internacional NEXT UTXJ 2026**
@@ -44,6 +46,7 @@ Una página web de un solo archivo que reúne mi paso por el congreso **NEXT UTX
 ```
 .
 ├── index.html          # La página completa: estilos, datos y lógica
+├── assets/img/         # Logo del congreso
 ├── assets/ponentes/    # Fotos de los ponentes (nombre = clave en el mapa FOTO)
 └── README.md
 ```

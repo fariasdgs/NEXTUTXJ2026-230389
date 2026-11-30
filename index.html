@@ -6,6 +6,11 @@
 <title>Mi NEXT 2026 · Línea de Tiempo</title>
 <meta name="description" content="Mi recorrido por el 2.º Congreso Internacional NEXT UTXJ 2026.">
 <meta name="theme-color" content="#0b0709">
+<link rel="icon" type="image/png" href="assets/img/logo.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mi NEXT 2026 · Línea de Tiempo">
+<meta property="og:description" content="Mi recorrido por el 2.º Congreso Internacional NEXT UTXJ 2026.">
+<meta property="og:image" content="https://fariasdgs.github.io/NEXTUTXJ2026-230389/assets/img/logo.png">
 <style>
 :root{
   --bg:#0b0709;--bg2:#140d11;--glass:rgba(255,255,255,.055);--glass-b:rgba(255,255,255,.11);
@@ -36,6 +41,11 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 ui-sans-serif
 .grid{position:absolute;inset:0;z-index:-1;opacity:.35;
   background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
   background-size:56px 56px;mask-image:radial-gradient(ellipse at center,#000 20%,transparent 70%)}
+/* placa blanca: el texto gris oscuro del logo no se lee sobre fondo oscuro */
+.logo{width:min(360px,72vw);margin:0 auto 28px;background:#fff;border-radius:28px;padding:16px 24px;
+  box-shadow:0 24px 70px rgba(0,0,0,.4),0 0 90px rgba(255,77,106,.25);animation:float 6s ease-in-out infinite}
+.logo img{display:block;width:100%;height:auto}
+@keyframes float{50%{transform:translateY(-8px)}}
 .eyebrow{display:inline-block;padding:6px 16px;border:1px solid var(--glass-b);background:var(--glass);backdrop-filter:blur(10px);
   border-radius:999px;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;font-weight:700}
 h1{font-size:clamp(3rem,13vw,9rem);line-height:.92;margin:.25em 0 .15em;letter-spacing:-.04em;font-weight:900;
@@ -84,6 +94,11 @@ li{position:relative;width:calc(50% - 38px);margin-bottom:22px;padding:18px 20px
   transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1),box-shadow .3s,border-color .3s}
 li.r{margin-left:auto}
 li.in{opacity:1;transform:none}
+/* foco de luz que sigue al cursor */
+li.card{background-image:radial-gradient(420px circle at var(--mx,50%) var(--my,-40%),rgba(255,255,255,.09),transparent 45%)}
+#top{position:fixed;right:18px;bottom:18px;z-index:40;width:46px;height:46px;border-radius:50%;border:1px solid var(--glass-b);
+  background:var(--glass);backdrop-filter:blur(12px);color:var(--ink);font-size:1.2rem;cursor:pointer;opacity:0;pointer-events:none;transition:.3s}
+#top.on{opacity:1;pointer-events:auto}#top:hover{border-color:var(--brand);color:var(--brand)}
 li:hover{transform:translateY(-4px);border-color:var(--c)}
 li.ok{--c:var(--ok);--g:var(--ok-glow)}li.no{--c:var(--no);--g:var(--no-glow)}
 li:hover{box-shadow:0 14px 40px var(--g)}
@@ -122,11 +137,13 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:40px}
 </head>
 <body>
 <div id="bar"></div>
+<button id="top" aria-label="Volver arriba">↑</button>
 
 <header class="hero">
   <div class="aurora"><i></i><i></i><i></i></div><div class="grid"></div>
   <div>
-    <span class="eyebrow">2.º Congreso Internacional · UTXJ</span>
+    <div class="logo"><img src="assets/img/logo.png" alt="2.º NEXT UTXJ · Congreso Internacional 2026" width="360" height="169"></div>
+    <span class="eyebrow">Mi bitácora · 23–27 nov 2026</span>
     <h1>Mi NEXT<br>2026</h1>
     <p class="who"><b>Al Farias Leyva</b> · Ingeniería en Desarrollo y Gestión de Software</p>
     <div class="scroll">Mi recorrido</div>
@@ -226,7 +243,11 @@ function render(){
 $("tools").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
   f=b.dataset.f;$("tools").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));render()});
 $("q").addEventListener("input",render);
-addEventListener("scroll",()=>{$("bar").style.transform=`scaleX(${scrollY/(document.documentElement.scrollHeight-innerHeight||1)})`},{passive:true});
+addEventListener("scroll",()=>{$("bar").style.transform=`scaleX(${scrollY/(document.documentElement.scrollHeight-innerHeight||1)})`;
+  $("top").classList.toggle("on",scrollY>700)},{passive:true});
+$("top").onclick=()=>scrollTo({top:0});
+$("out").addEventListener("pointermove",e=>{const li=e.target.closest("li");if(!li)return;const r=li.getBoundingClientRect();
+  li.style.setProperty("--mx",e.clientX-r.left+"px");li.style.setProperty("--my",e.clientY-r.top+"px")});
 render();
 </script>
 </body>
