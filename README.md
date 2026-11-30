@@ -43,7 +43,8 @@ Una página web de un solo archivo que reúne mi paso por el congreso **NEXT UTX
 
 ```
 .
-├── index.html   # La página completa: estilos, datos y lógica
+├── index.html          # La página completa: estilos, datos y lógica
+├── assets/ponentes/    # Fotos de los ponentes (nombre = clave en el mapa FOTO)
 └── README.md
 ```
 
